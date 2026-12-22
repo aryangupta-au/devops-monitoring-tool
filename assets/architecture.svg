@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="640" viewBox="0 0 1120 640" role="img" aria-label="DevOps Monitoring Tool architecture diagram">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="640" fill="#0f172a"/>
+  <text x="40" y="52" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#f1f5f9">Architecture</text>
+  <text x="40" y="80" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#94a3b8">One collection cycle: collect, check, evaluate, persist, serve.</text>
+
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <!-- Sources -->
+    <rect x="40" y="130" width="220" height="110" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="150" y="165" text-anchor="middle" font-size="18" font-weight="700" fill="#38bdf8">Host (/proc)</text>
+    <text x="150" y="193" text-anchor="middle" font-size="14" fill="#cbd5e1">stat · meminfo · loadavg</text>
+    <text x="150" y="215" text-anchor="middle" font-size="14" fill="#cbd5e1">uptime · statfs (disk)</text>
+
+    <rect x="40" y="290" width="220" height="110" rx="12" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+    <text x="150" y="325" text-anchor="middle" font-size="18" font-weight="700" fill="#a78bfa">HTTP endpoints</text>
+    <text x="150" y="353" text-anchor="middle" font-size="14" fill="#cbd5e1">configured URLs, polled</text>
+    <text x="150" y="375" text-anchor="middle" font-size="14" fill="#cbd5e1">concurrently with timeouts</text>
+
+    <rect x="40" y="450" width="220" height="110" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+    <text x="150" y="485" text-anchor="middle" font-size="18" font-weight="700" fill="#fbbf24">config.json</text>
+    <text x="150" y="513" text-anchor="middle" font-size="14" fill="#cbd5e1">interval · endpoints</text>
+    <text x="150" y="535" text-anchor="middle" font-size="14" fill="#cbd5e1">thresholds · cooldown</text>
+
+    <!-- Core -->
+    <rect x="360" y="130" width="240" height="110" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="480" y="165" text-anchor="middle" font-size="18" font-weight="700" fill="#f1f5f9">internal/metrics</text>
+    <text x="480" y="193" text-anchor="middle" font-size="14" fill="#cbd5e1">CPU delta, memory, disk,</text>
+    <text x="480" y="215" text-anchor="middle" font-size="14" fill="#cbd5e1">load, uptime, processes</text>
+
+    <rect x="360" y="290" width="240" height="110" rx="12" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+    <text x="480" y="325" text-anchor="middle" font-size="18" font-weight="700" fill="#f1f5f9">internal/health</text>
+    <text x="480" y="353" text-anchor="middle" font-size="14" fill="#cbd5e1">status, latency, errors</text>
+    <text x="480" y="375" text-anchor="middle" font-size="14" fill="#cbd5e1">per endpoint</text>
+
+    <rect x="360" y="450" width="240" height="110" rx="12" fill="#1e293b" stroke="#f87171" stroke-width="2"/>
+    <text x="480" y="485" text-anchor="middle" font-size="18" font-weight="700" fill="#f1f5f9">internal/alerts</text>
+    <text x="480" y="513" text-anchor="middle" font-size="14" fill="#cbd5e1">thresholds · failure streaks</text>
+    <text x="480" y="535" text-anchor="middle" font-size="14" fill="#cbd5e1">cooldown suppression</text>
+
+    <!-- Store + API -->
+    <rect x="700" y="210" width="240" height="110" rx="12" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+    <text x="820" y="245" text-anchor="middle" font-size="18" font-weight="700" fill="#f1f5f9">internal/store</text>
+    <text x="820" y="273" text-anchor="middle" font-size="14" fill="#cbd5e1">JSON history file, atomic</text>
+    <text x="820" y="295" text-anchor="middle" font-size="14" fill="#cbd5e1">writes, capped retention</text>
+
+    <rect x="700" y="390" width="240" height="110" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="820" y="425" text-anchor="middle" font-size="18" font-weight="700" fill="#f1f5f9">internal/api</text>
+    <text x="820" y="453" text-anchor="middle" font-size="14" fill="#cbd5e1">REST API + embedded</text>
+    <text x="820" y="475" text-anchor="middle" font-size="14" fill="#cbd5e1">dashboard (go:embed)</text>
+
+    <!-- Consumers -->
+    <rect x="700" y="50" width="240" height="90" rx="12" fill="#0b2536" stroke="#34d399" stroke-width="2"/>
+    <text x="820" y="88" text-anchor="middle" font-size="17" font-weight="700" fill="#34d399">Browser dashboard</text>
+    <text x="820" y="113" text-anchor="middle" font-size="14" fill="#cbd5e1">cards · chart · alerts</text>
+
+    <rect x="980" y="390" width="110" height="110" rx="12" fill="#0b2536" stroke="#fbbf24" stroke-width="2"/>
+    <text x="1035" y="432" text-anchor="middle" font-size="15" font-weight="700" fill="#fbbf24">scripts/</text>
+    <text x="1035" y="456" text-anchor="middle" font-size="13" fill="#cbd5e1">collect.sh</text>
+    <text x="1035" y="476" text-anchor="middle" font-size="13" fill="#cbd5e1">healthcheck.sh</text>
+  </g>
+
+  <g stroke="#64748b" stroke-width="2.5" fill="none">
+    <path d="M260 185 H352" marker-end="url(#arrow)"/>
+    <path d="M260 345 H352" marker-end="url(#arrow)"/>
+    <path d="M150 450 V412" marker-end="url(#arrow)"/>
+    <path d="M480 240 V282" marker-end="url(#arrow)"/>
+    <path d="M480 400 V442" marker-end="url(#arrow)"/>
+    <path d="M600 505 C660 505 660 300 692 275" marker-end="url(#arrow)"/>
+    <path d="M600 185 C650 185 650 240 692 255" marker-end="url(#arrow)"/>
+    <path d="M820 320 V382" marker-end="url(#arrow)"/>
+    <path d="M860 390 C900 320 900 180 860 148" marker-end="url(#arrow)"/>
+    <path d="M940 445 H972" marker-end="url(#arrow)"/>
+  </g>
+</svg>

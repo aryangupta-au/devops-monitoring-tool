@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720" role="img" aria-label="Dashboard mockup showing metric cards, history chart and endpoint health">
+  <rect width="1120" height="720" fill="#0f172a"/>
+  <!-- Browser chrome -->
+  <rect x="30" y="30" width="1060" height="660" rx="16" fill="#111c30" stroke="#334155" stroke-width="2"/>
+  <circle cx="66" cy="62" r="8" fill="#f87171"/>
+  <circle cx="94" cy="62" r="8" fill="#fbbf24"/>
+  <circle cx="122" cy="62" r="8" fill="#34d399"/>
+  <rect x="160" y="46" width="520" height="32" rx="16" fill="#1e293b"/>
+  <text x="182" y="68" font-family="Consolas, monospace" font-size="15" fill="#94a3b8">http://localhost:8080</text>
+
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="70" y="128" font-size="26" font-weight="700" fill="#f1f5f9">DevOps Monitoring Tool</text>
+    <text x="70" y="154" font-size="15" fill="#94a3b8">web-server-01 · linux/amd64 · updated just now</text>
+    <rect x="838" y="106" width="212" height="36" rx="18" fill="#0b2536" stroke="#34d399"/>
+    <text x="944" y="129" text-anchor="middle" font-size="15" font-weight="600" fill="#34d399">All endpoints healthy</text>
+
+    <!-- Metric cards -->
+    <g>
+      <rect x="70" y="180" width="230" height="130" rx="12" fill="#1e293b" stroke="#334155"/>
+      <text x="92" y="210" font-size="14" font-weight="700" fill="#94a3b8">CPU</text>
+      <text x="92" y="252" font-size="36" font-weight="700" fill="#f1f5f9">23.4%</text>
+      <rect x="92" y="268" width="186" height="8" rx="4" fill="#0f172a"/>
+      <rect x="92" y="268" width="44" height="8" rx="4" fill="#38bdf8"/>
+      <text x="92" y="298" font-size="13" fill="#94a3b8">8 cores · load 0.52 / 0.58 / 0.59</text>
+    </g>
+    <g>
+      <rect x="320" y="180" width="230" height="130" rx="12" fill="#1e293b" stroke="#334155"/>
+      <text x="342" y="210" font-size="14" font-weight="700" fill="#94a3b8">MEMORY</text>
+      <text x="342" y="252" font-size="36" font-weight="700" fill="#f1f5f9">61.2%</text>
+      <rect x="342" y="268" width="186" height="8" rx="4" fill="#0f172a"/>
+      <rect x="342" y="268" width="114" height="8" rx="4" fill="#a78bfa"/>
+      <text x="342" y="298" font-size="13" fill="#94a3b8">9.8 GiB used of 16.0 GiB</text>
+    </g>
+    <g>
+      <rect x="570" y="180" width="230" height="130" rx="12" fill="#1e293b" stroke="#334155"/>
+      <text x="592" y="210" font-size="14" font-weight="700" fill="#94a3b8">DISK</text>
+      <text x="592" y="252" font-size="36" font-weight="700" fill="#f1f5f9">44.0%</text>
+      <rect x="592" y="268" width="186" height="8" rx="4" fill="#0f172a"/>
+      <rect x="592" y="268" width="82" height="8" rx="4" fill="#34d399"/>
+      <text x="592" y="298" font-size="13" fill="#94a3b8">/ · 112 GiB free of 200 GiB</text>
+    </g>
+    <g>
+      <rect x="820" y="180" width="230" height="130" rx="12" fill="#1e293b" stroke="#334155"/>
+      <text x="842" y="210" font-size="14" font-weight="700" fill="#94a3b8">UPTIME</text>
+      <text x="842" y="252" font-size="36" font-weight="700" fill="#f1f5f9">12d 4h</text>
+      <text x="842" y="298" font-size="13" fill="#94a3b8">214 processes</text>
+    </g>
+
+    <!-- History chart -->
+    <rect x="70" y="334" width="980" height="190" rx="12" fill="#1e293b" stroke="#334155"/>
+    <text x="92" y="364" font-size="14" font-weight="700" fill="#94a3b8">UTILISATION HISTORY</text>
+    <g stroke="#334155" stroke-width="1">
+      <path d="M110 400 H1020 M110 440 H1020 M110 480 H1020"/>
+    </g>
+    <polyline points="110,470 240,455 370,462 500,430 630,445 760,418 890,432 1020,405"
+              fill="none" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/>
+    <polyline points="110,440 240,436 370,430 500,434 630,426 760,424 890,420 1020,418"
+              fill="none" stroke="#a78bfa" stroke-width="3" stroke-linejoin="round"/>
+    <polyline points="110,462 240,461 370,460 500,459 630,459 760,458 890,457 1020,457"
+              fill="none" stroke="#34d399" stroke-width="3" stroke-linejoin="round"/>
+    <text x="880" y="364" font-size="13" fill="#38bdf8">■ CPU</text>
+    <text x="932" y="364" font-size="13" fill="#a78bfa">■ Memory</text>
+    <text x="1010" y="364" font-size="13" fill="#34d399">■ Disk</text>
+
+    <!-- Endpoint table -->
+    <rect x="70" y="548" width="980" height="118" rx="12" fill="#1e293b" stroke="#334155"/>
+    <text x="92" y="578" font-size="14" font-weight="700" fill="#94a3b8">ENDPOINT HEALTH</text>
+    <text x="92" y="608" font-size="15" fill="#e2e8f0">website</text>
+    <text x="330" y="608" font-size="15" fill="#94a3b8">https://example.com/</text>
+    <text x="820" y="608" font-size="15" font-weight="600" fill="#34d399">Healthy</text>
+    <text x="950" y="608" font-size="15" fill="#e2e8f0">42 ms</text>
+    <text x="92" y="640" font-size="15" fill="#e2e8f0">local-dashboard</text>
+    <text x="330" y="640" font-size="15" fill="#94a3b8">http://127.0.0.1:8080/api/health</text>
+    <text x="820" y="640" font-size="15" font-weight="600" fill="#34d399">Healthy</text>
+    <text x="950" y="640" font-size="15" fill="#e2e8f0">1 ms</text>
+  </g>
+  <text x="560" y="712" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#64748b">Illustrative mockup with sample values — the live dashboard shows your host's real numbers.</text>
+</svg>

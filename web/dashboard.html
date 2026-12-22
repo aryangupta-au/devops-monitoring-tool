@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevOps Monitoring Tool — Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>DevOps Monitoring Tool</h1>
+      <p class="subtitle" id="host-line">Loading host details…</p>
+    </div>
+    <div class="actions">
+      <span class="status-pill" id="overall-status">Checking…</span>
+      <button id="collect-btn" type="button">Collect now</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="cards" aria-label="System metrics">
+      <article class="card">
+        <h2>CPU</h2>
+        <p class="big" id="cpu-percent">–</p>
+        <div class="bar"><span id="cpu-bar"></span></div>
+        <p class="detail" id="cpu-detail">–</p>
+      </article>
+      <article class="card">
+        <h2>Memory</h2>
+        <p class="big" id="memory-percent">–</p>
+        <div class="bar"><span id="memory-bar"></span></div>
+        <p class="detail" id="memory-detail">–</p>
+      </article>
+      <article class="card">
+        <h2>Disk</h2>
+        <p class="big" id="disk-percent">–</p>
+        <div class="bar"><span id="disk-bar"></span></div>
+        <p class="detail" id="disk-detail">–</p>
+      </article>
+      <article class="card">
+        <h2>Uptime</h2>
+        <p class="big" id="uptime">–</p>
+        <p class="detail" id="uptime-detail">–</p>
+      </article>
+    </section>
+
+    <section class="panel" aria-label="History">
+      <div class="panel-head">
+        <h2>Utilisation history</h2>
+        <p class="legend">
+          <span class="swatch cpu"></span>CPU
+          <span class="swatch memory"></span>Memory
+          <span class="swatch disk"></span>Disk
+        </p>
+      </div>
+      <canvas id="history-chart" width="960" height="220"></canvas>
+      <p class="detail" id="history-note">Collecting history…</p>
+    </section>
+
+    <section class="panel" aria-label="Endpoint health">
+      <h2>Endpoint health</h2>
+      <table>
+        <thead>
+          <tr><th>Endpoint</th><th>URL</th><th>Status</th><th>HTTP</th><th>Latency</th><th>Checked</th></tr>
+        </thead>
+        <tbody id="endpoint-rows">
+          <tr><td colspan="6">Loading…</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel" aria-label="Recent alerts">
+      <h2>Recent alerts</h2>
+      <ul id="alert-list" class="alerts"><li>Loading…</li></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Auto-refreshes every 10 seconds. Data comes from the local
+    <code>/api</code> endpoints; nothing leaves this host.</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

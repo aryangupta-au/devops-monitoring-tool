@@ -1,0 +1,27 @@
+{
+  "alerts": {
+    "consecutive_failures": 3,
+    "cooldown_seconds": 300,
+    "cpu_percent": 90,
+    "disk_percent": 85,
+    "memory_percent": 90
+  },
+  "collect_interval_seconds": 30,
+  "disk_path": "/",
+  "endpoints": [
+    {
+      "expected_status": 200,
+      "name": "local-dashboard",
+      "timeout_seconds": 3,
+      "url": "http://127.0.0.1:8080/api/health"
+    },
+    {
+      "name": "example-website",
+      "timeout_seconds": 5,
+      "url": "https://example.com/"
+    }
+  ],
+  "history_file": "data/history.json",
+  "history_max_entries": 1000,
+  "listen_addr": ":8080"
+}

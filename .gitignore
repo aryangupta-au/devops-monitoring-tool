@@ -1,0 +1,17 @@
+# Build output
+/bin/
+/monitor
+*.exe
+
+# Runtime data (collection history)
+/data/
+history.json
+
+# Local configuration (config.example.json is the tracked template)
+config.json
+
+# Editor / OS noise
+.idea/
+.vscode/
+.DS_Store
+*.swp
